@@ -1,0 +1,6 @@
+{
+  "name": "Estudio Luz 3D",
+  "description": "Simulador interactivo 3D de iluminación de estudio fotográfico para mover, encender y apagar focos y observar las sombras en un rostro en tiempo real.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
