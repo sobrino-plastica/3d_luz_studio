@@ -63,54 +63,15 @@ export const INITIAL_LIGHTS: Record<LightRole, StudioLightState> = {
 
 export const LIGHTING_PRESETS: LightingPreset[] = [
   {
-    id: 'rembrandt',
-    name: 'Rembrandt',
-    summary:
-      'Luz principal a ~45° lateral y ~32° elevada: proyecta la sombra nasal hacia la mejilla opuesta formando el clásico triángulo luminoso bajo el ojo.',
-    lights: {
-      key: {
-        enabled: true,
-        azimuth: -44,
-        elevation: 32,
-        distance: 2.4,
-        intensity: 90,
-        kelvin: 5400,
-        modifier: 'softbox',
-      },
-      fill: {
-        enabled: true,
-        azimuth: 50,
-        elevation: 10,
-        distance: 3.0,
-        intensity: 22,
-        kelvin: 5800,
-        modifier: 'softbox',
-      },
-      rim: {
-        enabled: true,
-        azimuth: 142,
-        elevation: 38,
-        distance: 2.6,
-        intensity: 62,
-        kelvin: 5600,
-        modifier: 'spot',
-      },
-      bg: {
-        enabled: false,
-        intensity: 45,
-      },
-    },
-  },
-  {
     id: 'butterfly',
-    name: 'Paramount',
+    name: 'Paramount o Butterfly',
     summary:
-      'Esquema Paramount o Butterfly: foco frontal elevado (0° / +42°) que dibuja una pequeña sombra simétrica en forma de mariposa justo bajo la nariz.',
+      'Luz frontal (0°) y elevada (40-45°). Produce una pequeña sombra simétrica en forma de mariposa bajo la nariz.',
     lights: {
       key: {
         enabled: true,
         azimuth: 0,
-        elevation: 44,
+        elevation: 42,
         distance: 2.2,
         intensity: 92,
         kelvin: 5600,
@@ -120,8 +81,8 @@ export const LIGHTING_PRESETS: LightingPreset[] = [
         enabled: true,
         azimuth: 0,
         elevation: -20,
-        distance: 2.4,
-        intensity: 34,
+        distance: 2.5,
+        intensity: 24,
         kelvin: 5600,
         modifier: 'softbox',
       },
@@ -134,9 +95,35 @@ export const LIGHTING_PRESETS: LightingPreset[] = [
         azimuth: 175,
         elevation: 8,
         distance: 2.5,
-        intensity: 68,
+        intensity: 65,
         kelvin: 5400,
         modifier: 'softbox',
+      },
+    },
+  },
+  {
+    id: 'rembrandt',
+    name: 'Rembrandt',
+    summary:
+      'Luz principal a 45° lateral y 30-45° elevada. Genera un triángulo luminoso bajo el ojo de la mejilla en sombra.',
+    lights: {
+      key: {
+        enabled: true,
+        azimuth: 45,
+        elevation: 30,
+        distance: 1.8,
+        intensity: 90,
+        kelvin: 5400,
+        modifier: 'softbox',
+      },
+      fill: {
+        enabled: false,
+      },
+      rim: {
+        enabled: false,
+      },
+      bg: {
+        enabled: false,
       },
     },
   },
@@ -144,11 +131,11 @@ export const LIGHTING_PRESETS: LightingPreset[] = [
     id: 'loop',
     name: 'Loop',
     summary:
-      'Luz principal a ~28° lateral y ~26° de altura: crea una sombra corta y redondeada junto a la aleta nasal sin tocar la sombra de la mejilla.',
+      'Luz principal a unos 30-45° lateral y ligeramente elevada. Produce una pequeña sombra curva junto a la nariz, sin llegar a conectarse con la sombra de la mejilla.',
     lights: {
       key: {
         enabled: true,
-        azimuth: -28,
+        azimuth: -34,
         elevation: 26,
         distance: 2.4,
         intensity: 88,
@@ -157,7 +144,7 @@ export const LIGHTING_PRESETS: LightingPreset[] = [
       },
       fill: {
         enabled: true,
-        azimuth: 42,
+        azimuth: 44,
         elevation: 10,
         distance: 2.8,
         intensity: 34,
@@ -180,44 +167,10 @@ export const LIGHTING_PRESETS: LightingPreset[] = [
     },
   },
   {
-    id: 'split',
-    name: 'Split',
-    summary:
-      'Iluminación dividida a 90° lateral: parte el rostro exactamente en dos mitades (una iluminada y otra en penumbra), ideal para retratos dramáticos.',
-    lights: {
-      key: {
-        enabled: true,
-        azimuth: -88,
-        elevation: 10,
-        distance: 2.3,
-        intensity: 95,
-        kelvin: 5000,
-        modifier: 'spot',
-      },
-      fill: {
-        enabled: false,
-        intensity: 15,
-      },
-      rim: {
-        enabled: true,
-        azimuth: 132,
-        elevation: 28,
-        distance: 2.6,
-        intensity: 52,
-        kelvin: 6500,
-        modifier: 'spot',
-      },
-      bg: {
-        enabled: false,
-        intensity: 35,
-      },
-    },
-  },
-  {
     id: 'contraluz',
-    name: 'Contraluz',
+    name: 'Contraluz puntual',
     summary:
-      'Contraluz difuso (180°): luz trasera suave y fondo iluminado que recortan el rostro y el cabello en silueta negra con un halo luminoso alrededor.',
+      'Luz situada detrás del sujeto que perfila el rostro y el cabello con un halo luminoso, mientras el frente queda en sombra o silueta.',
     lights: {
       key: {
         enabled: false,
@@ -240,18 +193,62 @@ export const LIGHTING_PRESETS: LightingPreset[] = [
       rim: {
         enabled: true,
         azimuth: 180,
-        elevation: 22,
-        distance: 2.4,
-        intensity: 82,
+        elevation: 28,
+        distance: 2.3,
+        intensity: 90,
+        kelvin: 5600,
+        modifier: 'spot',
+      },
+      bg: {
+        enabled: false,
+        azimuth: 180,
+        elevation: 4,
+        distance: 2.2,
+        intensity: 60,
+        kelvin: 5600,
+        modifier: 'softbox',
+      },
+    },
+  },
+  {
+    id: 'luz-difusa',
+    name: 'Luz difusa',
+    summary:
+      'Iluminación suave y uniforme, sin sombras duras ni contrastes marcados. Envuelve el rostro y suaviza sus volúmenes y rasgos.',
+    lights: {
+      key: {
+        enabled: true,
+        azimuth: -34,
+        elevation: 18,
+        distance: 3.1,
+        intensity: 70,
+        kelvin: 5600,
+        modifier: 'softbox',
+      },
+      fill: {
+        enabled: true,
+        azimuth: 34,
+        elevation: 16,
+        distance: 3.1,
+        intensity: 66,
+        kelvin: 5600,
+        modifier: 'softbox',
+      },
+      rim: {
+        enabled: true,
+        azimuth: 160,
+        elevation: 30,
+        distance: 2.8,
+        intensity: 34,
         kelvin: 5600,
         modifier: 'softbox',
       },
       bg: {
         enabled: true,
         azimuth: 180,
-        elevation: 4,
-        distance: 2.2,
-        intensity: 95,
+        elevation: 8,
+        distance: 2.6,
+        intensity: 48,
         kelvin: 5600,
         modifier: 'softbox',
       },
@@ -261,12 +258,12 @@ export const LIGHTING_PRESETS: LightingPreset[] = [
     id: 'clamshell',
     name: 'Clamshell',
     summary:
-      'Concha de belleza: dos fuentes suaves enfrentadas en el eje frontal (superior e inferior) que envuelven el rostro minimizando sombras bajo ojos y barbilla.',
+      'Dos fuentes de luz, una frontal y elevada y otra inferior, que iluminan el rostro de forma uniforme y reducen las sombras bajo la nariz, los ojos y la barbilla.',
     lights: {
       key: {
         enabled: true,
         azimuth: 0,
-        elevation: 36,
+        elevation: 38,
         distance: 2.1,
         intensity: 85,
         kelvin: 5600,
@@ -275,9 +272,9 @@ export const LIGHTING_PRESETS: LightingPreset[] = [
       fill: {
         enabled: true,
         azimuth: 0,
-        elevation: -24,
+        elevation: -28,
         distance: 2.1,
-        intensity: 64,
+        intensity: 68,
         kelvin: 5600,
         modifier: 'softbox',
       },
@@ -286,7 +283,7 @@ export const LIGHTING_PRESETS: LightingPreset[] = [
         azimuth: 155,
         elevation: 44,
         distance: 2.5,
-        intensity: 58,
+        intensity: 50,
         kelvin: 5800,
         modifier: 'softbox',
       },
@@ -295,7 +292,7 @@ export const LIGHTING_PRESETS: LightingPreset[] = [
         azimuth: 180,
         elevation: 8,
         distance: 2.4,
-        intensity: 72,
+        intensity: 65,
         kelvin: 5400,
         modifier: 'softbox',
       },
@@ -442,11 +439,28 @@ export function detectLightingPattern(
     };
   }
 
+  if (
+    key.modifier === 'softbox' &&
+    fill.enabled &&
+    fill.modifier === 'softbox' &&
+    fillPower >= keyPower * 0.72 &&
+    absAz <= 55 &&
+    elev >= 0
+  ) {
+    return {
+      title: 'Luz Difusa',
+      explanation:
+        'Iluminación suave y uniforme, sin sombras duras ni contrastes marcados. Envuelve el rostro y suaviza sus volúmenes y rasgos.',
+      contrastRatioLabel,
+      activeCount,
+    };
+  }
+
   if (absAz > 16 && absAz <= 36) {
     return {
       title: 'Iluminación Loop',
       explanation:
-        'Con el foco entre 18° y 35° lateral y ligeramente elevado, la nariz proyecta una pequeña sombra curva junto a la mejilla.',
+        'Con el foco entre 30° y 45° lateral y ligeramente elevado, la nariz proyecta una pequeña sombra curva sin conectarse con la mejilla.',
       contrastRatioLabel,
       activeCount,
     };

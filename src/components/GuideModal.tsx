@@ -94,10 +94,10 @@ export const GuideModal: React.FC<GuideModalProps> = ({
 
           <div>
             <h3 className="font-display text-sm font-semibold text-white mb-2.5">
-              Cargar esquemas de referencia
+              Esquemas de iluminación de referencia (pulsa para cargar)
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              {LIGHTING_PRESETS.map((preset) => (
+              {LIGHTING_PRESETS.map((preset, index) => (
                 <button
                   key={preset.id}
                   type="button"
@@ -108,9 +108,9 @@ export const GuideModal: React.FC<GuideModalProps> = ({
                   className="text-left p-3 rounded-lg bg-[#11131a] hover:bg-[#191d28] border border-white/8 hover:border-amber-400/50 transition-colors"
                 >
                   <div className="text-xs font-semibold text-white">
-                    {preset.name}
+                    {index + 1}. {preset.name}
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                  <p className="text-[11px] text-slate-300 mt-1 leading-relaxed">
                     {preset.summary}
                   </p>
                 </button>
